@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Ángel Colmenares</title>
+    <style>
+        :root {
+            --azul-encabezado: #3a7d8e;
+            --azul-lateral: #e6eff2;
+            --texto-oscuro: #1e293b;
+            --texto-suave: #475569;
+            --lineas: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #cbd5e1;
+            color: var(--texto-oscuro);
+            padding: 40px 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Contenedor estilo Hoja A4 */
+        .cv-hoja {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 850px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border-radius: 6px;
+        }
+
+        /* 1. SECCIÓN ENCABEZADO (Header sin foto) */
+        .cv-header {
+            display: flex;
+            width: 100%;
+        }
+
+        /* Barra decorativa izquierda que reemplaza el espacio de la foto */
+        .header-decoracion-box {
+            width: 32%;
+            background-color: #bcd2d9;
+        }
+
+        .header-info-box {
+            width: 68%;
+            background-color: var(--azul-encabezado);
+            color: #ffffff;
+            padding: 45px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .header-info-box h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+
+        .header-info-box p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #f0f7f9;
+            text-align: justify;
+        }
+
+        /* 2. CUERPO DEL CV (Dos Columnas) */
+        .cv-cuerpo {
+            display: flex;
+            flex-grow: 1;
+        }
+
+        /* COLUMNA IZQUIERDA (Barra Lateral) */
+        .col-izquierda {
+            width: 32%;
+            background-color: var(--azul-lateral);
+            padding: 35px 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            border-right: 1px solid #d1dfe3;
+        }
+
+        /* COLUMNA DERECHA (Contenido Principal) */
+        .col-derecha {
+            width: 68%;
+            background-color: #ffffff;
+            padding: 35px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        /* Diseño Responsivo */
+        @media (max-width: 650px) {
+            .cv-header, .cv-cuerpo {
+                flex-direction: column;
+            }
+            .header-decoracion-box, .header-info-box, .col-izquierda, .col-derecha {
+                width: 100%;
+            }
+            .header-decoracion-box {
+                height: 15px;
+            }
+        }
+
+        /* Títulos de Secciones */
+        .titulo-seccion {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--texto-oscuro);
+            margin-bottom: 15px;
+            font-weight: 700;
+            border-bottom: 2px solid var(--texto-oscuro);
+            padding-bottom: 4px;
+        }
+
+        .col-izquierda .titulo-seccion {
+            border-bottom: 2px solid #99bcc7;
+            color: #244f5c;
+        }
+
+        /* Listas de la barra lateral */
+        .lista-bloque {
+            list-style: none;
+        }
+
+        .lista-bloque li {
+            margin-bottom: 14px;
+            font-size: 0.9rem;
+            color: var(--texto-oscuro);
+            line-height: 1.4;
+        }
+
+        .lista-bloque strong {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #527885;
+            margin-bottom: 2px;
+        }
+
+        .lista-bloque a {
+            color: var(--texto-oscuro);
+            text-decoration: none;
+        }
+
+        .lista-viñetas {
+            list-style: none;
+        }
+
+        .lista-viñetas li {
+            font-size: 0.9rem;
+            color: var(--texto-oscuro);
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 15px;
+            line-height: 1.4;
+        }
+
+        .lista-viñetas li::before {
+            content: "▪";
+            color: var(--azul-encabezado);
+            position: absolute;
+            left: 0;
+            font-size: 0.8rem;
+            top: 1px;
+        }
+
+        /* Bloques de la Derecha */
+        .item-experiencia {
+            margin-bottom: 24px;
+        }
+
+        .item-experiencia:last-child {
+            margin-bottom: 0;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 4px;
+        }
+
+        .item-cargo {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--texto-oscuro);
+        }
+
+        .item-fecha {
+            font-size: 0.85rem;
+            color: var(--texto-suave);
+            font-weight: 600;
+        }
+
+        .item-lugar {
+            font-size: 0.95rem;
+            color: var(--azul-encabezado);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .item-descripcion {
+            font-size: 0.9rem;
+            color: var(--texto-suave);
+            line-height: 1.5;
+            text-align: justify;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cv-hoja">
+        
+        <header class="cv-header">
+            <div class="header-decoracion-box"></div>
+            <div class="header-info-box">
+                <h1>Ángel Colmenares</h1>
+                <p>Estudiante técnico especializado en desarrollo de software, programación backend con Python y diseño de arquitecturas de bases de datos relacionales en PostgreSQL. Apasionado por la ciberseguridad, los fundamentos de ingeniería de redes y la lógica aplicada en la automatización de sistemas bancarios y comerciales seguros.</p>
+            </div>
+        </header>
+
+        <div class="cv-cuerpo">
+            
+            <aside class="col-izquierda">
+                
+                <div class="seccion-lateral">
+                    <h2 class="titulo-seccion">Contacto</h2>
+                    <ul class="lista-bloque">
+                        <li><strong>Ubicación</strong>Caracas, Venezuela</li>
+                        <li><strong>Teléfono</strong>0424-1722416</li>
+                        <li><strong>Email</strong><a href="mailto:angelcolmenares.itsu@gmail.com">angelcolmenares.itsu@gmail.com</a></li>
+                    </ul>
+                </div>
+
+                <div class="seccion-lateral">
+                    <h2 class="titulo-seccion">Habilidades</h2>
+                    <ul class="lista-viñetas">
+                        <li>Python Backend</li>
+                        <li>PostgreSQL / SQL relacional</li>
+                        <li>JavaScript & Web Fundamentals</li>
+                        <li>HTML5 / CSS3 Avanzado</li>
+                        <li>Ingeniería de Redes (Modelo OSI)</li>
+                        <li>Análisis de Vulnerabilidades</li>
+                        <li>Control de Versiones (Git/CLI)</li>
+                    </ul>
+                </div>
+
+                <div class="seccion-lateral">
+                    <h2 class="titulo-seccion">Educación</h2>
+                    <ul class="lista-bloque">
+                        <li>
+                            <strong>Estudios en Programación</strong>
+                            Instituto ITSU
+                            <br><small>2025 - En Curso</small>
+                        </li>
+                    </ul>
+                </div>
+
+            </aside>
+
+            <main class="col-derecha">
+                
+                <section class="seccion-derecha">
+                    <h2 class="titulo-seccion">Experiencia en Proyectos</h2>
+                    
+                    <div class="item-experiencia">
+                        <div class="item-header">
+                            <span class="item-cargo">Desarrollador de Lógica Backend & Seguridad</span>
+                            <span class="item-fecha">Marzo 2026</span>
+                        </div>
+                        <div class="item-lugar">Simulación de Cajero Automático (ITSU Bank)</div>
+                        <p class="item-descripcion">Diseño y desarrollo de un sistema lógico enfocado en la validación de transacciones financieras. Implementación de captura algorítmica para números de tarjetas de débito, enrutamiento seguro de claves (PIN) para perfiles simulados de usuarios (Angel, Jesus y Lilo), y consulta dinámica de balances en tiempo real.</p>
+                    </div>
+
+                    <div class="item-experiencia">
+                        <div class="item-header">
+                            <span class="item-cargo">Full-Stack Developer</span>
+                            <span class="item-fecha">Abril 2026</span>
+                        </div>
+                        <div class="item-lugar">Dashboard Educativo Interactivo</div>
+                        <p class="item-descripcion">Maquetación estructurada de una plataforma web con soporte nativo para Light/Dark Mode. Integración de vistas interactivas sobre módulos clave de formación técnica: sintaxis de Python, fundamentos del Modelo OSI de 7 capas, Inteligencia Artificial Generativa y hardware.</p>
+                    </div>
+
+                    <div class="item-experiencia">
+                        <div class="item-header">
+                            <span class="item-cargo">Diseñador y Administrador de Datos (DBA)</span>
+                            <span class="item-fecha">Mayo 2026</span>
+                        </div>
+                        <div class="item-lugar">Arquitectura Relacional Corporativa (PostgreSQL)</div>
+                        <p class="item-descripcion">Construcción y optimización de una base de datos relacional para el control masivo de personal (más de 10 empleados). Diseño estructurado agregando campos lógicos de sucursales, cálculo avanzado de nóminas y salarios, y auditoría automatizada de inventarios de almacén.</p>
+                    </div>
+
+                </section>
+
+                <section class="seccion-derecha">
+                    <h2 class="titulo-seccion">Áreas de Interés</h2>
+                    <ul class="lista-viñetas" style="padding-left: 0;">
+                        <li>Seguridad informática ofensiva y detección de vulnerabilidades en sistemas operativos.</li>
+                        <li>Arquitectura de redes de telecomunicaciones y análisis de tráfico de datos.</li>
+                        <li>Desarrollo de aplicaciones y microservicios escalables usando frameworks modernos de Python.</li>
+                    </ul>
+                </section>
+
+            </main>
+
+        </div>
+    </div>
+
+</body>
+</html>
